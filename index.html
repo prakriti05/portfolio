@@ -125,6 +125,7 @@ dialog[open]{animation:pop .25s ease-out}
     <p class="pitch">I build enterprise interfaces in React and design them in Figma, from the first flow to the production screen.</p>
     <div class="actions">
       <a class="btn" href="#work">See the work</a>
+      <a class="btn ghost" href="./Prakriti_resume%20(3).pdf" target="_blank" rel="noopener">View resume</a>
       <a class="btn ghost" id="mailTop" href="#">Email me</a>
       <a class="btn ghost" id="liTop" href="#" target="_blank" rel="noopener">LinkedIn</a>
     </div>
@@ -237,8 +238,8 @@ const WORKS = [
    flow:[], study:[{h:'About this piece', p:'Mobile screen designs and prototype for a fleet management app.'}], note:'' }
 ];
 const RESEARCH = [
- {t:'Indian Sign Language interpretation',p:'Research into how Indian Sign Language can be interpreted by software. Research only; I didn’t build a product.'},
- {t:'Literature review: AI in animation',p:'Research paper presented at BCIPECH 2022.'},
+ {t:'Indian Sign Language interpretation',status:'In process',statusClass:'s-progress',p:'Research into how Indian Sign Language can be interpreted by software. Research only; I didn’t build a product.'},
+ {t:'Literature review: AI in animation',status:'Presented',p:'Research paper presented at BCIPECH 2022.'},
  {t:'Patent filed, October 2024',p:'Mathematical analysis of global mobile satellite communication using neural networks.'}
 ];
 
@@ -262,7 +263,7 @@ function piece(w){
    '<div class="row"><button class="btn" data-open="'+w.id+'">Read the case study</button>'+fig+'</div></article>';
 }
 $('#grid').innerHTML = WORKS.map(piece).join('');
-$('#cards').innerHTML = RESEARCH.map(r => '<div class="piece"><span class="tag s-research" style="align-self:flex-start">Research</span><h3>'+r.t+'</h3><p>'+r.p+'</p></div>').join('');
+$('#cards').innerHTML = RESEARCH.map(r => '<div class="piece"><span class="tag '+(r.statusClass||'s-research')+'" style="align-self:flex-start">'+(r.status||'Research')+'</span><h3>'+r.t+'</h3><p>'+r.p+'</p></div>').join('');
 
 const dlg = $('#dlg');
 let cur = null, active = 0;
